@@ -1809,6 +1809,11 @@ button.work-model:focus-visible {
     height: 380px;
   }
 
+  .model-switcher + .model-download {
+    top: 16px;
+    bottom: auto;
+  }
+
   .model-switcher {
     bottom: 16px;
     right: 16px;

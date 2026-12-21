@@ -302,5 +302,44 @@ window.PORTFOLIO_PROJECTS = [
         "size": "medium"
       }
     ]
+  },
+  {
+    "id": "midland-residence",
+    "title": "Midland Residence",
+    "type": "Residential / Steel + Concrete",
+    "year": "2026",
+    "page": "projects/midland-residence.html",
+    "color": "#83483d",
+    "summary": "Steel beams and columns step across three levels above a concrete base. Diagonal braces cut across the open bays, and the roof framing changes elevation as it crosses the house.",
+    "system": "Structural steel framing with diagonal bracing and concrete foundations.",
+    "scope": "The steel and concrete view isolates the frame so you can follow the columns from the roof down to the foundation. Switch to the title sheet view to see the framing in the context of the full structure.",
+    "modelOptions": [
+      {
+        "label": "Steel + Concrete",
+        "src": "assets/project-assets/midland-residence/models/steel-concrete.glb",
+        "preview": "assets/previews/midland-residence-steel-concrete.webp",
+        "alt": "Steel framing, diagonal braces and concrete foundations at Midland Residence"
+      },
+      {
+        "label": "Title Sheet View",
+        "src": "assets/project-assets/midland-residence/models/title-sheet.glb",
+        "preview": "assets/previews/midland-residence-title-sheet.webp",
+        "alt": "Midland Residence structural model from the title sheet"
+      }
+    ],
+    "swiftxr": {
+      "embedUrl": "",
+      "projectUrl": ""
+    },
+    "galleryTiles": [
+      {
+        "label": "Steel + Concrete",
+        "size": "large"
+      },
+      {
+        "label": "Title Sheet View",
+        "size": "large"
+      }
+    ]
   }
 ];
