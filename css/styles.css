@@ -1826,3 +1826,35 @@ button.work-model:focus-visible {
     grid-column: span 6;
   }
 }
+
+/* Keep the construction sequence in portrait and landscape groups. */
+[data-project-page="high-mountain"] .project-photo {
+  grid-column: span 3;
+  min-height: 0;
+  aspect-ratio: 3 / 4;
+  width: 100%;
+}
+
+[data-project-page="high-mountain"] .project-photo:is(:first-child, :nth-child(4), :nth-child(5)) {
+  aspect-ratio: 16 / 9;
+}
+
+[data-project-page="high-mountain"] .project-photo:first-child {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 641px) {
+  [data-project-page="high-mountain"] .project-photo:nth-child(n+6):nth-child(-n+8) {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  [data-project-page="high-mountain"] .project-photo {
+    grid-column: 1 / -1;
+  }
+}
+
+[data-project-page="high-mountain"] .project-photo figcaption {
+  text-shadow: 0 1px 4px #151310;
+}

@@ -255,24 +255,59 @@ window.PORTFOLIO_CONTENT = {
         }
       ],
       "photos": {
-        "mode": "comingSoon",
+        "mode": "photos",
         "title": "Project Photos",
         "comingSoonText": "Photos Coming Soon!",
         "items": [
           {
-            "label": "Site 1",
-            "image": "",
-            "alt": ""
+            "label": "Foundation formwork",
+            "image": "assets/content/projects/high-mountain/6430.webp",
+            "alt": "Overhead view of braced wall forms tracing the stepped foundation on the wooded site."
           },
           {
-            "label": "Site 2",
-            "image": "",
-            "alt": ""
+            "label": "Concrete placement",
+            "image": "assets/content/projects/high-mountain/6434.webp",
+            "alt": "A concrete pump boom reaches over the wall forms against a mountain backdrop."
           },
           {
-            "label": "Concrete Crew",
-            "image": "",
-            "alt": ""
+            "label": "Foundation walls",
+            "image": "assets/content/projects/high-mountain/6471.webp",
+            "alt": "Exposed concrete at a foundation corner with insulation along the lower wall."
+          },
+          {
+            "label": "Steel erection",
+            "image": "assets/content/projects/high-mountain/6492.webp",
+            "alt": "A telescoping boom reaches across concrete walls toward the first steel beams."
+          },
+          {
+            "label": "Steel frame from above",
+            "image": "assets/content/projects/high-mountain/6491.webp",
+            "alt": "Snow outlines the steel bays and concrete walls below the curved access road."
+          },
+          {
+            "label": "Floor joists",
+            "image": "assets/content/projects/high-mountain/6503.webp",
+            "alt": "Rows of snow-covered wood joists extend toward an excavator at the edge of the site."
+          },
+          {
+            "label": "Steel beam and column framing",
+            "image": "assets/content/projects/high-mountain/6506.webp",
+            "alt": "Red steel beams meet columns above temporary diagonal timber braces."
+          },
+          {
+            "label": "Joist spacing",
+            "image": "assets/content/projects/high-mountain/6508.webp",
+            "alt": "Parallel wood joists across the snowy deck with a lift beyond."
+          },
+          {
+            "label": "Floor framing from below",
+            "image": "assets/content/projects/high-mountain/6531.webp",
+            "alt": "Exposed wood floor framing bears on a steel beam above an open bay."
+          },
+          {
+            "label": "Winter construction",
+            "image": "assets/content/projects/high-mountain/6532.webp",
+            "alt": "Sunlight falls across stacked lumber and lifting equipment beside the steel frame."
           }
         ]
       }
