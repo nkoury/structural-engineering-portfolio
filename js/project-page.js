@@ -125,30 +125,21 @@
   function renderProjectPhotos(project) {
     const photos = project.photos || {};
     const title = photos.title || "Project Photos";
-    const comingSoonText = photos.comingSoonText || "Photos Coming Soon!";
     const items = Array.isArray(photos.items) ? photos.items : [];
     const visibleItems = items.filter((item) => item && item.image);
 
-    if (photos.mode !== "photos" || !visibleItems.length) {
-      return `
-        <section class="project-section project-photos-section">
-          <h2>${escapeHtml(title)}</h2>
-          <div class="project-photo-coming-soon">
-            <p>${escapeHtml(comingSoonText)}</p>
-          </div>
-        </section>
-      `;
-    }
+    if (photos.mode !== "photos" || !visibleItems.length) return "";
 
     return `
       <section class="project-section project-photos-section">
-        <h2>${escapeHtml(title)}</h2>
+        <h2><span class="section-index">02</span>${escapeHtml(title)}</h2>
         <div class="project-photo-grid">
           ${visibleItems
             .map(
               (item, index) => `
                 <figure class="about-photo project-photo project-photo-${index + 1}">
                   <img src="${escapeAttribute(mediaPath(item.image, "../"))}" alt="${escapeAttribute(item.alt || item.label || `${project.title} project photo`)}" loading="lazy" decoding="async" />
+                  <button type="button" class="photo-open" aria-label="Enlarge ${escapeAttribute(item.label || 'photo ' + (index + 1))}" aria-haspopup="dialog"><span aria-hidden="true">⤢</span></button>
                   <figcaption>${escapeHtml(item.label || `Photo ${index + 1}`)}</figcaption>
                 </figure>
               `
@@ -157,6 +148,79 @@
         </div>
       </section>
     `;
+  }
+
+  function renderNavigation(project) {
+    const index = projects.indexOf(project);
+    const link = (offset, label) => {
+      const target = projects[(index + offset + projects.length) % projects.length];
+      return `<a href="../${escapeAttribute(target.page)}"><span>${label}</span>${escapeHtml(target.title)}</a>`;
+    };
+    return `<nav class="project-pager" aria-label="Project navigation">
+      ${link(-1, "← Previous project")}
+      <a href="../works.html" class="project-index"><span>Highlighted Works</span>${String(index + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}</a>
+      ${link(1, "Next project →")}
+    </nav>`;
+  }
+
+  function bindGallery() {
+    if (!pageRoot) return;
+    const photos = [...pageRoot.querySelectorAll(".project-photo")];
+    if (!photos.length) return;
+    const dialog = document.createElement("dialog");
+    dialog.className = "photo-viewer";
+    dialog.setAttribute("aria-label", "Project photo viewer");
+    dialog.innerHTML = `
+      <div class="viewer-top"><span></span><button type="button" autofocus aria-label="Close photo viewer">Close ×</button></div>
+      <img alt="">
+      <div class="viewer-controls">
+        <button type="button" aria-label="Previous photo">←</button>
+        <div aria-live="polite" aria-atomic="true"></div>
+        <button type="button" aria-label="Next photo">→</button>
+      </div>`;
+    document.body.append(dialog);
+    const image = dialog.querySelector("img");
+    const [close, previous, next] = dialog.querySelectorAll("button");
+    dialog.querySelector(".viewer-top span").textContent = pageRoot.querySelector("h1").textContent;
+    let current = 0;
+    function show(index) {
+      current = (index + photos.length) % photos.length;
+      const source = photos[current].querySelector("img");
+      image.src = source.src;
+      image.alt = source.alt;
+      dialog.querySelector("[aria-live]").textContent =
+        (current + 1) + " / " + photos.length + "   ·   " + photos[current].querySelector("figcaption").textContent;
+    }
+    photos.forEach((photo, index) => {
+      photo.querySelector("button").addEventListener("click", () => {
+        show(index);
+        dialog.showModal();
+      });
+    });
+    close.onclick = () => dialog.close();
+    previous.disabled = next.disabled = photos.length === 1;
+    previous.onclick = () => show(current - 1);
+    next.onclick = () => show(current + 1);
+    dialog.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft") previous.click();
+      if (event.key === "ArrowRight") next.click();
+    });
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    });
+    let start;
+    image.addEventListener("touchstart", event => {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    image.addEventListener("touchend", event => {
+      if (!start) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - start.clientX;
+      if (Math.abs(dx) > Math.max(50, Math.abs(end.clientY - start.clientY))) {
+        show(current + (dx < 0 ? 1 : -1));
+      }
+      start = null;
+    });
   }
 
   function renderProjectPage() {
@@ -191,10 +255,11 @@
 
       <div class="project-body">
         <section class="project-section">
-          <h2>${project.projectTypeTitle || getCopy("projectPage.projectTypeTitle", "Project Type")}</h2>
+          <h2><span class="section-index">01</span>${project.projectTypeTitle || getCopy("projectPage.projectTypeTitle", "Project Type")}</h2>
           <div>
             <p>${project.scope}</p>
             <ul class="detail-list">
+              ${project.role ? `<li><strong>${escapeHtml(project.roleLabel || "My Role")}</strong><span>${escapeHtml(project.role)}</span></li>` : ""}
               <li><strong>${project.systemLabel || getCopy("projectPage.systemLabel", "System")}</strong><span>${project.system}</span></li>
               <li><strong>${project.primaryMediaLabel || getCopy("projectPage.primaryMediaLabel", "Primary Media")}</strong><span>${project.primaryMedia || getCopy(
                 "projectPage.primaryMediaValue",
@@ -210,6 +275,7 @@
 
         ${renderSwiftXR(project)}
         ${renderProjectPhotos(project)}
+        ${renderNavigation(project)}
       </div>
     `;
   }
@@ -235,4 +301,5 @@
   ribbons.forEach(renderRibbon);
   renderProjectPage();
   bindModelSwitcher();
+  bindGallery();
 })();

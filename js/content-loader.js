@@ -110,6 +110,8 @@
         "system",
         "scope",
         "projectTypeTitle",
+        "roleLabel",
+        "role",
         "systemLabel",
         "primaryMediaLabel",
         "primaryMedia",

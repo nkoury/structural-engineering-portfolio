@@ -343,3 +343,18 @@ window.PORTFOLIO_PROJECTS = [
     ]
   }
 ];
+
+// Use one sequence for gallery cards and case study navigation.
+(function () {
+  const projects = window.PORTFOLIO_PROJECTS;
+  const highlightedOrder = ["midland-residence", "l-ranch", "hhr-ranch", "mountain-laurel"];
+  function orderedProjects() {
+    const priority = highlightedOrder
+      .map((id) => projects.find((project) => project.id === id))
+      .filter(Boolean);
+    const remaining = projects.filter((project) => !highlightedOrder.includes(project.id));
+    return [...priority, ...remaining];
+  }
+
+  window.PORTFOLIO_PROJECTS = orderedProjects();
+})();

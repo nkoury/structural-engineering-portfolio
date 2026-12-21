@@ -561,6 +561,7 @@
   function renderProjectDetailList(path) {
     const list = createElement("ul", "detail-list editor-project-details");
     [
+      ["roleLabel", "role", "My role"],
       ["systemLabel", "system", "System"],
       ["primaryMediaLabel", "primaryMedia", "Primary media"],
       ["statusLabel", "status", "Status"]
