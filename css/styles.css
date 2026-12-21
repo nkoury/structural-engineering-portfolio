@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap");
 
 :root {
   --paper: #f7f3eb;
@@ -38,26 +37,6 @@ body {
   font-weight: 600;
   line-height: 1.5;
   margin: 0;
-}
-
-html[data-content-state="loading"] body,
-body[data-content-state="loading"] {
-  opacity: 0;
-  visibility: hidden;
-}
-
-html[data-content-state="ready"] body,
-body[data-content-state="ready"] {
-  opacity: 1;
-  transition: opacity 120ms ease;
-  visibility: visible;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html[data-content-state="ready"] body,
-  body[data-content-state="ready"] {
-    transition: none;
-  }
 }
 
 body::before {
@@ -407,6 +386,36 @@ body[data-page="about"] .project-title h1 {
   height: 100%;
   min-height: 0;
   width: 100%;
+}
+
+
+button.work-model {
+  position: relative;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: white;
+}
+
+button.work-model img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+button.work-model span {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: #24221fda;
+  padding: 4px 8px;
+  font: 600 12px var(--font-body);
+}
+
+button.work-model:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -4px;
 }
 
 .work-model-placeholder {

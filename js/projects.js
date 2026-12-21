@@ -13,11 +13,13 @@ window.PORTFOLIO_PROJECTS = [
       {
         "label": "Trellis Model",
         "src": "assets/project-assets/l-ranch/models/trellis-gltf-colors.glb",
+        "preview": "assets/previews/l-ranch-trellis-gltf-colors.webp",
         "alt": "Interactive 3D structural trellis model for the L Ranch project"
       },
       {
         "label": "Steel + Concrete Model",
         "src": "assets/project-assets/l-ranch/models/l-ranch-steel-concrete.glb",
+        "preview": "assets/previews/l-ranch-l-ranch-steel-concrete.webp",
         "alt": "Interactive 3D steel and concrete model for the L Ranch project"
       }
     ],
@@ -50,16 +52,19 @@ window.PORTFOLIO_PROJECTS = [
       {
         "label": "Steel + Concrete",
         "src": "assets/project-assets/hhr-ranch/models/steel-concrete.glb",
+        "preview": "assets/previews/hhr-ranch-steel-concrete.webp",
         "alt": "HHR Ranch steel and concrete 3D model"
       },
       {
         "label": "Title Sheet View",
         "src": "assets/project-assets/hhr-ranch/models/title-sheet.glb",
+        "preview": "assets/previews/hhr-ranch-title-sheet.webp",
         "alt": "HHR Ranch title sheet 3D model view"
       },
       {
         "label": "Truss View",
         "src": "assets/project-assets/hhr-ranch/models/truss.glb",
+        "preview": "assets/previews/hhr-ranch-truss.webp",
         "alt": "HHR Ranch truss 3D model"
       }
     ],
@@ -88,11 +93,13 @@ window.PORTFOLIO_PROJECTS = [
       {
         "label": "Steel + Concrete",
         "src": "assets/project-assets/mountain-laurel/models/steel-concrete.glb",
+        "preview": "assets/previews/mountain-laurel-steel-concrete.webp",
         "alt": "Mountain Laurel steel and concrete 3D model"
       },
       {
         "label": "Title Sheet View",
         "src": "assets/project-assets/mountain-laurel/models/title-sheet.glb",
+        "preview": "assets/previews/mountain-laurel-title-sheet.webp",
         "alt": "Mountain Laurel title sheet 3D model view"
       }
     ],
@@ -121,11 +128,13 @@ window.PORTFOLIO_PROJECTS = [
       {
         "label": "Steel Model",
         "src": "assets/project-assets/high-mountain/models/steel.glb",
+        "preview": "assets/previews/high-mountain-steel.webp",
         "alt": "High Mountain steel framing 3D model"
       },
       {
         "label": "Title Sheet View",
         "src": "assets/project-assets/high-mountain/models/title-sheet.glb",
+        "preview": "assets/previews/high-mountain-title-sheet.webp",
         "alt": "High Mountain title sheet 3D model view"
       }
     ],
@@ -162,11 +171,13 @@ window.PORTFOLIO_PROJECTS = [
       {
         "label": "Steel + Concrete",
         "src": "assets/project-assets/bismarck-bluffs/models/steel-concrete.glb",
+        "preview": "assets/previews/bismarck-bluffs-steel-concrete.webp",
         "alt": "Bismarck Bluffs steel and concrete 3D model"
       },
       {
         "label": "Title Sheet View",
         "src": "assets/project-assets/bismarck-bluffs/models/title-sheet.glb",
+        "preview": "assets/previews/bismarck-bluffs-title-sheet.webp",
         "alt": "Bismarck Bluffs title sheet 3D model view"
       }
     ],
@@ -195,11 +206,13 @@ window.PORTFOLIO_PROJECTS = [
       {
         "label": "Steel + Concrete",
         "src": "assets/project-assets/coach-rd/models/steel-concrete.glb",
+        "preview": "assets/previews/coach-rd-steel-concrete.webp",
         "alt": "Coach Rd steel and concrete 3D model"
       },
       {
         "label": "Title Sheet View",
         "src": "assets/project-assets/coach-rd/models/title-sheet.glb",
+        "preview": "assets/previews/coach-rd-title-sheet.webp",
         "alt": "Coach Rd title sheet 3D model view"
       }
     ],
@@ -228,16 +241,19 @@ window.PORTFOLIO_PROJECTS = [
       {
         "label": "Entry Canopy",
         "src": "assets/project-assets/hastings-mesa/models/entry-canopy.glb",
+        "preview": "assets/previews/hastings-mesa-entry-canopy.webp",
         "alt": "Hastings Mesa entry canopy 3D model"
       },
       {
         "label": "Steel + Concrete",
         "src": "assets/project-assets/hastings-mesa/models/steel-concrete.glb",
+        "preview": "assets/previews/hastings-mesa-steel-concrete.webp",
         "alt": "Hastings Mesa steel and concrete 3D model"
       },
       {
         "label": "Title Sheet View",
         "src": "assets/project-assets/hastings-mesa/models/title-sheet.glb",
+        "preview": "assets/previews/hastings-mesa-title-sheet.webp",
         "alt": "Hastings Mesa title sheet 3D model view"
       }
     ],
@@ -266,11 +282,13 @@ window.PORTFOLIO_PROJECTS = [
       {
         "label": "Steel + Concrete",
         "src": "assets/project-assets/waters/models/steel-concrete.glb",
+        "preview": "assets/previews/waters-steel-concrete.webp",
         "alt": "Waters steel and concrete 3D model"
       },
       {
         "label": "Title Sheet View",
         "src": "assets/project-assets/waters/models/title-sheet.glb",
+        "preview": "assets/previews/waters-title-sheet.webp",
         "alt": "Waters title sheet 3D model view"
       }
     ],
