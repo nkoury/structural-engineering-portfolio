@@ -2,7 +2,7 @@
   const projects = window.PORTFOLIO_PROJECTS || [];
   const modelCollage = document.querySelector("[data-model-collage]");
   const year = document.querySelector("[data-current-year]");
-  const highlightedOrder = ["l-ranch", "hhr-ranch", "mountain-laurel"];
+  const highlightedOrder = ["midland-residence", "l-ranch", "hhr-ranch", "mountain-laurel"];
 
   if (year) {
     year.textContent = new Date().getFullYear();
