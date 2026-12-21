@@ -35,10 +35,7 @@ Read and write` permission. The token is stored only in browser session storage 
 to be pasted again during the same browser session. Do not commit the token, paste it into
 `js/content.js`, or replace it with a GitHub account password or unrelated API key.
 
-The public pages load editable content through `js/content-bootstrap.js`, which adds a fresh cache
-key to `js/content.js`. That keeps normal page scripts cacheable while making content-editor
-publishes visible after the GitHub Pages deployment finishes. GitHub Pages is still a static host, so
-updates are direct but not truly instant; they usually appear after the Pages deployment completes.
+Public pages load ordered deferred scripts. The editor commits content, page cache keys and static project summaries together against one branch snapshot. Media uploads precede that commit. Reload the editor before publishing after a deployment. New model options can specify a preview WebP path alongside src. Without a preview the viewer loads lazily.
 
 The old `Save content.js`, `Download content.js`, and `Copy` buttons remain available as backups if
 the GitHub API publish fails or if you want to keep a local copy before publishing.

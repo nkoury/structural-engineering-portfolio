@@ -18,20 +18,7 @@
     path: "js/content.js",
     liveUrl: "https://noahkoury.com"
   };
-  const publicHtmlPaths = [
-    "index.html",
-    "works.html",
-    "about.html",
-    "contact.html",
-    "projects/l-ranch.html",
-    "projects/hhr-ranch.html",
-    "projects/mountain-laurel.html",
-    "projects/high-mountain.html",
-    "projects/bismarck-bluffs.html",
-    "projects/coach-rd.html",
-    "projects/hastings-mesa.html",
-    "projects/waters.html"
-  ];
+  const publicHtmlPaths = ["index.html", "works.html", "about.html", "contact.html", "content-editor.html", ...projectCatalog.map(project => project.page)];
   const githubTokenStorageKey = "portfolio-content-editor-github-token";
 
   const viewTabs = [
@@ -673,19 +660,6 @@
     return `window.PORTFOLIO_CONTENT = ${JSON.stringify(content, null, 2)};\n`;
   }
 
-  function encodeBase64(text) {
-    const bytes = new TextEncoder().encode(text);
-    let binary = "";
-    const chunkSize = 0x8000;
-
-    for (let index = 0; index < bytes.length; index += chunkSize) {
-      const chunk = bytes.subarray(index, index + chunkSize);
-      binary += String.fromCharCode(...chunk);
-    }
-
-    return btoa(binary);
-  }
-
   async function encodeFileBase64(file) {
     const bytes = new Uint8Array(await file.arrayBuffer());
     let binary = "";
@@ -728,9 +702,9 @@
     return `https://api.github.com/repos/${owner}/${repo}/contents/${encodedPath}`;
   }
 
-  async function readGitHubFile(path, headers) {
+  async function readGitHubFile(path, headers, ref) {
     const url = githubContentUrl(path);
-    const response = await fetch(`${url}?ref=${encodeURIComponent(githubPublishConfig.branch)}`, {
+    const response = await fetch(`${url}?ref=${encodeURIComponent(ref)}`, {
       headers
     });
     return readJsonResponse(response, `Could not read ${path} from GitHub.`);
@@ -751,25 +725,6 @@
     const binary = atob(normalized);
     const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
     return new TextDecoder().decode(bytes);
-  }
-
-  async function publishGitHubFile(path, text, headers, message) {
-    const currentFile = await readGitHubFile(path, headers);
-    const updateResponse = await fetch(githubContentUrl(path), {
-      method: "PUT",
-      headers: {
-        ...headers,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        branch: githubPublishConfig.branch,
-        message,
-        content: encodeBase64(text),
-        sha: currentFile.sha
-      })
-    });
-
-    return readJsonResponse(updateResponse, `Could not publish ${path} to GitHub.`);
   }
 
   async function publishGitHubAsset(path, file, headers) {
@@ -804,33 +759,45 @@
     }
   }
 
-  async function publishContentVersion(version, headers) {
-    for (const path of publicHtmlPaths) {
-      setStatus(`Updating site cache version in ${path}...`);
-      const currentFile = await readGitHubFile(path, headers);
-      const currentText = decodeGitHubContent(currentFile);
-      const nextText = currentText.replace(
-        /data-content-version="[^"]*"/g,
-        `data-content-version="${version}"`
-      );
+  function fallback(project) {
+    const escape = value => String(value || "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+    return '<section class="project-hero"><div class="project-title"><p class="project-kicker">'+escape(project.type)+'</p><h1>'+escape(project.title)+'</h1><p>'+escape(project.summary)+'</p></div></section>';
+  }
 
-      if (nextText === currentText) continue;
-
-      const updateResponse = await fetch(githubContentUrl(path), {
-        method: "PUT",
-        headers: {
-          ...headers,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          branch: githubPublishConfig.branch,
-          message: "Bump site content cache version",
-          content: encodeBase64(nextText),
-          sha: currentFile.sha
-        })
+  async function publishSite(fileText, version, headers) {
+    const { owner, repo, branch, path } = githubPublishConfig;
+    const git = async (endpoint, method = "GET", body) => {
+      const response = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/${endpoint}`, {
+        method, headers: { ...headers, "Content-Type": "application/json" },
+        body: JSON.stringify(body)
       });
-      await readJsonResponse(updateResponse, `Could not publish ${path} to GitHub.`);
-    }
+      return readJsonResponse(response, "Could not publish " + endpoint);
+    };
+    const head = await git("ref/heads/" + branch);
+    const parent = head.object.sha;
+    const base = await git("commits/" + parent);
+    const entry = (path, content) => ({ path, content, type: "blob", mode: "100644" });
+    const pages = await Promise.all(publicHtmlPaths.map(async page => {
+      const file = await readGitHubFile(page, headers, parent);
+      const original = decodeGitHubContent(file);
+      const project = projectCatalog.find(item => item.page === page);
+      let html = original.replace(/(js\/content\.js\?v=)[^"]+/, (_, prefix) => prefix + version);
+      if (html === original) throw Error("Missing content version in " + page);
+      if (project) {
+        html = html.replace(/(<main [^>]*data-project-page[^>]*>)[\s\S]*?<\/main>/,
+          (_, opening) => opening + fallback(projectMeta(project.id)) + "</main>");
+      }
+      return entry(page, html);
+    }));
+    const tree = await git("trees", "POST", {
+      base_tree: base.tree.sha, tree: [entry(path, fileText), ...pages]
+    });
+    const commit = await git("commits", "POST", {
+      message: "Update portfolio content and page previews", tree: tree.sha, parents: [parent]
+    });
+    // Reject concurrent branch changes instead of overwriting them.
+    await git("refs/heads/" + branch, "PATCH", { sha: commit.sha, force: false });
+    return commit.sha.slice(0, 7);
   }
 
   async function publishContentToGitHub() {
@@ -857,16 +824,7 @@
 
       const fileText = serializeContent();
       setStatus("Publishing content.js to GitHub...");
-      const result = await publishGitHubFile(
-        githubPublishConfig.path,
-        fileText,
-        headers,
-        "Update site content from content editor"
-      );
-      const shortSha = result?.commit?.sha ? result.commit.sha.slice(0, 7) : "created";
-
-      setStatus("Bumping live site content cache version...");
-      await publishContentVersion(contentVersion, headers);
+      const shortSha = await publishSite(fileText, contentVersion, headers);
 
       setStatus(
         `Published content.js to GitHub (${shortSha}) and updated the live site cache version. GitHub Pages should update shortly.`

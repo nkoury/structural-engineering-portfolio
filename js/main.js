@@ -26,6 +26,20 @@
       `;
     }
 
+    if (!model.preview) {
+      import("https://ajax.googleapis.com/ajax/libs/model-viewer/4.3.0/model-viewer.min.js");
+      return renderViewer(model, project);
+    }
+    return `
+      <button type="button" class="work-model" aria-label="Load 3D view: ${escapeAttribute(project.title)} — ${escapeAttribute(model.label)}">
+        <img src="${escapeAttribute(model.preview)}" alt="" loading="lazy" decoding="async" />
+        <span>View 3D</span>
+      </button>
+      <template>${renderViewer(model, project)}</template>
+    `;
+  }
+
+  function renderViewer(model, project) {
     return `
       <model-viewer
         class="work-model"
@@ -73,6 +87,35 @@
   }
 
   if (modelCollage) {
+    const active = new Map();
+    modelCollage.addEventListener("click", async (event) => {
+      const button = event.target.closest("button.work-model");
+      if (!button || button.disabled) return;
+      const label = button.querySelector("span");
+      button.disabled = true;
+      label.textContent = "Loading…";
+      try {
+        await import("https://ajax.googleapis.com/ajax/libs/model-viewer/4.3.0/model-viewer.min.js");
+        const viewer = button.nextElementSibling.content.firstElementChild.cloneNode(true);
+        const restore = () => {
+          viewer.replaceWith(button);
+          active.delete(viewer);
+        };
+        viewer.addEventListener("error", () => {
+          restore();
+          label.textContent = "Retry 3D";
+        }, { once: true });
+        if (active.size >= 3) active.values().next().value();
+        active.set(viewer, restore);
+        button.replaceWith(viewer);
+        viewer.focus({ preventScroll: true });
+        label.textContent = "View 3D";
+      } catch {
+        label.textContent = "Retry 3D";
+      } finally {
+        button.disabled = false;
+      }
+    });
     modelCollage.innerHTML = orderedProjects().map(renderProjectCard).join("");
   }
 
