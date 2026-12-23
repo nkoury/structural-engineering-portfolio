@@ -1,6 +1,7 @@
 (function () {
   "use strict";
 
+  if (window !== top || location.hash === "#edit") return;
   const API_NAME = "PortfolioAnalytics";
   const BEACON_SRC = "https://static.cloudflareinsights.com/beacon.min.js";
   const CONFIG_GLOBAL = "PORTFOLIO_ANALYTICS_CONFIG";

@@ -69,7 +69,7 @@
         <div class="work-model-grid ${models.length > 1 ? "multi" : "single"}">
           ${modelTiles.join("")}
         </div>
-        <a class="work-project-tab" href="${escapeAttribute(project.page)}" aria-label="Open ${project.title} project page">
+        <a class="work-project-tab" href="${escapeAttribute(project.page)}" aria-label="Open ${escapeAttribute(project.title)} project page">
           <span>${escapeAttribute(project.type)}</span>
           <strong>${escapeAttribute(project.title)}</strong>
         </a>

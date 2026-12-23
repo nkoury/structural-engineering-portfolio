@@ -1,37 +1,9 @@
-# Content Editing Workflow
+# Editing the portfolio
 
-The portfolio text is editable through `content-editor.html`. The editable copy lives in:
+Open https://noahkoury.com/#edit or press Ctrl+Alt+E on the homepage. The fragment opens the sign-in form. It grants no permissions. Use a fine-grained GitHub personal access token owned by nkoury, limited to this repository with Contents read/write. Enter it only on the HTTPS portfolio homepage. Never put a token in a URL, a commit, or chat. Exit ends the session. The owner ID is checked against GitHub and GitHub enforces repository permissions on writes.
 
-```text
-js/content.js
-```
+Select a page in the toolbar. Choose an outlined item, adjust it and press Apply. Use Preview to try ordinary navigation, photo enlargement and 3D buttons. Resume editing to make changes. Page options edits search metadata and profile links. Add photo on a project starts or expands the gallery. Choose a project image to change the caption, alt text, replace it or remove it from display. Removing it does not delete historical files. Use only approved public photos.
 
-## Edit Text Without Coding
+Drafts live in memory in this tab. Undo steps back through changes. Publish sends one commit to main and updates cache versions on all public pages. GitHub Pages can take a few minutes to deploy. If main changes while editing, copy your edits before exiting and reopening. If you reload or close the tab, unpublished edits are lost.
 
-1. Open `content-editor.html` in a browser.
-2. Change the fields you want to update.
-3. Paste a fine-grained GitHub token in the `GitHub token` field.
-4. Click `Publish content to GitHub`.
-5. Wait for the GitHub Pages deployment to finish, then refresh the live site.
-
-Create the token in GitHub as a fine-grained personal access token for this repository only, with
-`Contents: Read and write` permission. The token is browser-visible while you use the editor, so do
-not hard-code it into the site or use a broad account token.
-
-The `Save content.js`, `Download content.js`, and `Copy` buttons are still available as backup
-options if you want a local copy or if GitHub publishing is temporarily unavailable.
-
-## What The Editor Controls
-
-- Landing page name, eyebrow, and tab labels
-- Highlighted Works intro text
-- About Me page copy and LinkedIn URL
-- About Me image uploads
-- Contact page email and LinkedIn text
-- Project titles, types, summaries, systems, scopes, project-section labels, primary media text,
-  status text, and model labels
-
-## What Still Requires File Changes
-
-The editor is for copy and About Me image uploads. Project model changes still require placing files
-in the right folders and updating asset paths in `js/projects.js`.
+Keep the homepage free of third-party scripts in edit mode. The editor requires same-origin frames. If adding proxy headers later, allow frame-ancestors 'self' for public portfolio pages. Never grant external origins permission to frame the editor.

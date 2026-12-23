@@ -1,4 +1,11 @@
 (function () {
+  if (window !== top) {
+    try {
+      if (parent.location.origin === location.origin && parent.portfolioDraft) {
+        window.PORTFOLIO_CONTENT = structuredClone(parent.portfolioDraft);
+      }
+    } catch { /* Cross-origin embeds use the published copy. */ }
+  }
   const content = window.PORTFOLIO_CONTENT || {};
 
   function getContentValue(path, fallback) {

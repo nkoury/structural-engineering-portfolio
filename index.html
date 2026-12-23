@@ -44,7 +44,24 @@
       </section>
     </main>
     <script defer src="js/content.js?v=phase1-20261221"></script>
-    <script defer src="js/content-loader.js?v=phase1-20261221"></script>
-    <script defer src="js/analytics.js"></script>
+    <script defer src="js/content-loader.js?v=inline1"></script>
+    <script defer src="js/analytics.js?v=inline1"></script>
+    <script>
+      if (window === top) {
+        const start = () => {
+          if (location.hash === "#edit") import("./js/owner.js?v=1");
+        };
+        start();
+        addEventListener("hashchange", () => {
+          if (location.hash === "#edit") location.reload();
+        });
+        addEventListener("keydown", e => {
+          if (e.ctrlKey && e.altKey && e.code === "KeyE" && location.hash !== "#edit") {
+            e.preventDefault();
+            location.hash = "edit";
+          }
+        });
+      }
+    </script>
   </body>
 </html>

@@ -11,34 +11,13 @@ creating the `backup/pre-bloat-cleanup-20260715` rollback branch.
 - `projects/*.html` are data-driven project case study pages.
 - `about.html` is the About Me page.
 - `contact.html` contains email and LinkedIn contact links.
-- `content-editor.html` edits site copy and About Me image uploads in `js/content.js`, then can
-  publish that file directly to GitHub.
+- The landing page starts owner editing at `/#edit`. See docs/content-editing.md.
 - `assets/` stores shared model and brand assets.
 - `js/projects.js` controls project ids, page links, model paths, and SwiftXR embed URLs.
 - `js/content.js` contains editable text, per-project project-section copy, and uploaded About Me
   images.
 - `js/analytics-config.js` and `js/analytics.js` configure production-only Cloudflare Web
   Analytics.
-
-## Direct Content Publishing
-
-The content editor can now publish `js/content.js` directly to GitHub:
-
-1. Open `content-editor.html`.
-2. Edit the text or upload safe public images.
-3. Paste a fine-grained GitHub token in the `GitHub token` field.
-4. Click `Publish content to GitHub`.
-5. Wait for GitHub Pages to deploy, then open `https://noahkoury.com`.
-
-Use a fine-grained GitHub personal access token scoped only to this repository with `Contents:
-Read and write` permission. The token is stored only in browser session storage so it does not need
-to be pasted again during the same browser session. Do not commit the token, paste it into
-`js/content.js`, or replace it with a GitHub account password or unrelated API key.
-
-Public pages load ordered deferred scripts. The editor commits content, page cache keys and static project summaries together against one branch snapshot. Media uploads precede that commit. Reload the editor before publishing after a deployment. New model options can specify a preview WebP path alongside src. Without a preview the viewer loads lazily.
-
-The old `Save content.js`, `Download content.js`, and `Copy` buttons remain available as backups if
-the GitHub API publish fails or if you want to keep a local copy before publishing.
 
 ## Publishing Rules
 

@@ -17,7 +17,7 @@
   }
 
   function mediaPath(src, prefix) {
-    if (!src || /^(data:|https?:|\/)/.test(src)) return src || "";
+    if (!src || /^(blob:|data:|https?:|\/)/.test(src)) return src || "";
     return rootPath(src, prefix);
   }
 
@@ -34,7 +34,7 @@
     ribbon.innerHTML = links
       .map((link) => {
         const aria = link.id === current ? ' aria-current="page"' : "";
-        return `<a href="${rootPath(link.href, prefix)}"${aria}>${link.label}</a>`;
+        return `<a href="${rootPath(link.href, prefix)}"${aria}>${escapeHtml(link.label)}</a>`;
       })
       .join("");
   }
@@ -60,7 +60,7 @@
     if (!models.length) {
       return `
         <div class="project-visual-placeholder" style="--tile-color: ${project.color}">
-          <span class="project-kicker">${project.title}</span>
+          <span class="project-kicker">${escapeHtml(project.title)}</span>
           <strong>${getCopy("projectPage.placeholderTitle", "Project image sequence")}</strong>
         </div>
       `;
@@ -69,13 +69,13 @@
     const primary = models[0];
     const buttons =
       models.length > 1
-        ? `<div class="model-switcher" aria-label="${project.title} model views">
+        ? `<div class="model-switcher" aria-label="${escapeAttribute(project.title)} model views">
             ${models
               .map(
                 (model, index) =>
                   `<button type="button" data-model-src="../${model.src}" data-model-alt="${escapeAttribute(
                     model.alt
-                  )}" aria-pressed="${index === 0 ? "true" : "false"}">${model.label}</button>`
+                  )}" aria-pressed="${index === 0 ? "true" : "false"}">${escapeHtml(model.label)}</button>`
               )
               .join("")}
           </div>`
@@ -112,7 +112,7 @@
           <iframe
             class="swiftxr-frame"
             src="${embedUrl}"
-            title="${project.title} SwiftXR interactive model"
+            title="${escapeAttribute(project.title)} SwiftXR interactive model"
             loading="lazy"
             allow="fullscreen; xr-spatial-tracking"
             allowfullscreen
@@ -246,29 +246,29 @@
     pageRoot.innerHTML = `
       <section class="project-hero">
         <div class="project-title">
-          <p class="project-kicker">${project.type}</p>
-          <h1>${project.title}</h1>
-          <p>${project.summary}</p>
+          <p class="project-kicker">${escapeHtml(project.type)}</p>
+          <h1>${escapeHtml(project.title)}</h1>
+          <p>${escapeHtml(project.summary)}</p>
         </div>
         ${renderModel(project)}
       </section>
 
       <div class="project-body">
         <section class="project-section">
-          <h2><span class="section-index">01</span>${project.projectTypeTitle || getCopy("projectPage.projectTypeTitle", "Project Type")}</h2>
+          <h2><span class="section-index">01</span>${escapeHtml(project.projectTypeTitle || getCopy("projectPage.projectTypeTitle", "Project Type"))}</h2>
           <div>
-            <p>${project.scope}</p>
+            <p>${escapeHtml(project.scope)}</p>
             <ul class="detail-list">
               ${project.role ? `<li><strong>${escapeHtml(project.roleLabel || "My Role")}</strong><span>${escapeHtml(project.role)}</span></li>` : ""}
-              <li><strong>${project.systemLabel || getCopy("projectPage.systemLabel", "System")}</strong><span>${project.system}</span></li>
-              <li><strong>${project.primaryMediaLabel || getCopy("projectPage.primaryMediaLabel", "Primary Media")}</strong><span>${project.primaryMedia || getCopy(
+              <li><strong>${escapeHtml(project.systemLabel || getCopy("projectPage.systemLabel", "System"))}</strong><span>${escapeHtml(project.system)}</span></li>
+              <li><strong>${escapeHtml(project.primaryMediaLabel || getCopy("projectPage.primaryMediaLabel", "Primary Media"))}</strong><span>${escapeHtml(project.primaryMedia || getCopy(
                 "projectPage.primaryMediaValue",
                 "Interactive 3D model views and project scope."
-              )}</span></li>
-              <li><strong>${project.statusLabel || getCopy("projectPage.statusLabel", "Status")}</strong><span>${project.status || getCopy(
+              ))}</span></li>
+              <li><strong>${escapeHtml(project.statusLabel || getCopy("projectPage.statusLabel", "Status"))}</strong><span>${escapeHtml(project.status || getCopy(
                 "projectPage.statusValue",
                 "Public-facing model paths are active."
-              )}</span></li>
+              ))}</span></li>
             </ul>
           </div>
         </section>

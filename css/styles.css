@@ -1950,3 +1950,13 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 @media (max-width: 640px) {
   .photo-viewer { width: 100vw; height: 100dvh; border: 0; }
 }
+
+/* Keep extra gallery rows usable when owners add more photographs. */
+.project-page:not([data-project-page="high-mountain"]) .project-photo:nth-child(n+4) {
+  grid-column: span 3;
+}
+@media (max-width: 640px) {
+  .project-page:not([data-project-page="high-mountain"]) .project-photo:nth-child(n+4) {
+    grid-column: 1 / -1;
+  }
+}
