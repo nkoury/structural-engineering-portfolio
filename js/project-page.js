@@ -223,6 +223,45 @@
     });
   }
 
+  // Coordinates in the fixed 450 x 337.5 isometric image, independent of the interactive viewer.
+  const details = {
+    "l-ranch": [151,82,"10 / S-400","Trellis tie rod","The clevis pins the rod to the gusset plate. The turnbuckle sits between the two end fittings."],
+    "hhr-ranch": [151,118,"2 / S3.01","Timber truss joint","A steel knife plate fits inside the timber. The bolts sit in recesses that are plugged after assembly."],
+    "hastings-mesa": [226,161,"3 / S1.13","Canopy roof edge","The steel roof plate meets the supporting tee. The gap beside the plate lets water drain.","Barn door framing at the picker connection"],
+    "midland-residence": [142,100,"5 / S300","Upper brace connection","A slot in the end of the diagonal steel tube lets it fit over the gusset plate at the beam and column."],
+    "coach-rd": [225,132,"7 / S-4.1","Composite floor framing","The section cuts through a pair of steel beams beneath the metal deck. The shear tabs sit on the outer faces of the webs."],
+    "mountain-laurel": [194,205,"2 / S-403","Buttress at the mat slab","The vertical bars turn into the slab at the foot of the buttress. The drawing shows how the two layers of reinforcement fit together."],
+    "bismarck-bluffs": [247,176,"3 / S4.0","Foundation wall at a doorway","The wall carries the threshold down to a strip footing. The section shows the change in slab construction across the opening."],
+    "waters": [138,205,"6 / S-400","Slab beyond the foundation","The slab continues past the concrete wall. The section shows the temporary shoring below the projection and the steel angle at the wall.","Steel framing at the front door"],
+    "high-mountain": [309,222,"6 / S4.1","Steel at the garage opening","The garage door, stone support and projecting steel canopy all meet at the head of the opening."]
+  };
+
+  function detailFigure(id) {
+    if (!details[id]) return "";
+    const [x,y,ref,title,caption,sketch] = details[id];
+    const path = "../assets/details/" + id;
+    return `<figure id="detail" class="drawing">
+      <figcaption><strong>${title}</strong><span>${ref}</span></figcaption>
+      <div class="drawing-pair">
+        <div class="drawing-iso">
+          <img loading="lazy" src="${path}-iso.webp" alt="Isometric model showing the approximate area of the ${title.toLowerCase()}">
+          <svg aria-hidden="true" viewBox="0 0 450 337.5">
+            <circle cx="${x}" cy="${y}" r="28" stroke-dasharray="5 4"/>
+            <path class="across" d="M${x+28} ${y} H${x+54} L410 169 H450"/>
+            <path class="down" d="M${x} ${y+28} v20 L225 312 V337.5"/>
+          </svg>
+        </div>
+        <a href="${path}.webp" target="_blank" rel="noopener" aria-label="Enlarge ${title} in a new tab">
+          <img loading="lazy" src="${path}.webp" alt="${title}, detail ${ref}">
+          <span>Enlarge drawing ↗</span>
+        </a>
+      </div>
+      <div class="drawing-caption">${caption}</div>
+      <small>Approximate model location · Drawing excerpt for illustration only</small>
+      ${sketch ? `<details><summary>From the sketchbook · ${sketch}</summary><img loading="lazy" src="${path}-study.webp" alt="${sketch}"></details>` : ""}
+    </figure>`;
+  }
+
   function designNote(project) {
     if (!project.question || !project.answer) return "";
     const model=project.modelOptions?.[project.model];
@@ -238,6 +277,7 @@
           ${image?.image && project.photos.mode==="photos" ? `<button type="button" data-shot="${project.photos.items.slice(0,project.photo).filter(x=>x.image).length}">Open site photo ↗</button>` : ""}
         </div>
       </div>
+      ${detailFigure(project.id)}
     </section>`;
   }
 

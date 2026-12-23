@@ -99,10 +99,10 @@ window.PORTFOLIO_CONTENT = {
   "projects": {
     "l-ranch": {
       "title": "L Ranch",
-      "type": "Cable-supported trellis",
-      "summary": "A steel trellis extends from a wood-framed residence. Its exposed cables and connections are part of the architecture, so their appearance mattered alongside their structural performance.",
-      "system": "Wood framing and a steel moment frame with tension cables",
-      "scope": "I worked on L Ranch from schematic design through construction administration. I modeled the steel moment frame and cable system in RISA-3D, drafted the connection details and answered questions during construction.",
+      "type": "Tie-rod-supported trellis",
+      "summary": "A steel trellis extends from a wood-framed residence. Its exposed tie rods and connections are part of the architecture, so their appearance mattered alongside their structural performance.",
+      "system": "Wood framing and a steel moment frame with tension rods",
+      "scope": "I worked on L Ranch from schematic design through construction administration. I modeled the steel moment frame and tie rod system in RISA-3D, drafted the connection details and answered questions during construction.",
       "projectTypeTitle": "Project Overview",
       "roleLabel": "My Role",
       "role": "Project Engineer",
@@ -144,8 +144,8 @@ window.PORTFOLIO_CONTENT = {
         ]
       },
       "question": "How does the trellis carry load?",
-      "answer": "The cables work in tension. A clevis connects the end of each cable to the steel, and a turnbuckle allows adjustment in the field. The connection drawings had to show how those parts fit together at the frame.",
-      "guide": "Follow a cable to its attachment in the isolated model, then compare the connection with the completed trellis.",
+      "answer": "The tie rods work in tension. A clevis connects the end of each tie rod to the steel, and a turnbuckle allows adjustment in the field. The connection drawings had to show how those parts fit together at the frame.",
+      "guide": "Follow a tie rod to its attachment in the isolated model, then compare the connection with the completed trellis.",
       "model": 0,
       "photo": 0
     },

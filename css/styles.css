@@ -1989,3 +1989,27 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 }
 .study-links :is(a,button):hover { color:var(--ink); border-color:currentColor }
 .works-intro .study-links { margin-top:14px }
+.drawing {grid-column:1/-1;margin:0;min-width:0;color:var(--ink)}
+.drawing figcaption {display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-block:14px;border-block:1px solid var(--line)}
+.drawing strong {font:600 1.2rem/1.25 var(--font-display)}
+.drawing span {color:var(--orange-deep);font:700 .85rem var(--font-body);white-space:nowrap}
+.drawing-pair {display:grid;grid-template-columns:1fr 1fr;align-items:center;background:white;padding:16px 0}
+.drawing-iso {position:relative;aspect-ratio:4/3}
+.drawing img {display:block;width:100%}
+.drawing svg {position:absolute;inset:0;width:100%;fill:none;stroke:var(--orange-deep);stroke-width:1.65;filter:drop-shadow(0 0 1px white)}
+.drawing .down {display:none}
+.drawing a {display:block;text-align:right;padding:10px 4%;border-left:1px solid var(--orange);cursor:zoom-in;text-decoration:none}
+.drawing a img {aspect-ratio:1.45;object-fit:contain}
+.drawing a:hover span {text-decoration:underline}
+.drawing-caption {padding:18px 0 6px;border-top:1px solid var(--line);line-height:1.55}
+.drawing small {opacity:.78}
+.drawing details {margin-top:20px}
+.drawing summary {cursor:pointer;color:var(--orange-deep);font-weight:600}
+.drawing details img {max-width:650px;margin:18px auto}
+@media(max-width:760px){
+ .drawing-pair {grid-template-columns:1fr}
+ .drawing .across {display:none}
+ .drawing .down {display:block}
+ .drawing a {border-left:none;border-top:1px solid var(--orange);padding:12px 0}
+}
+.drawing {scroll-margin-top:125px}
