@@ -49,7 +49,7 @@
     }
 
     const script = document.createElement("script");
-    script.src = `${getScriptDirectory()}analytics-config.js`;
+    script.src = `${getScriptDirectory()}analytics-config.js?v=cf1`;
     script.async = true;
     script.onload = () => callback(window[CONFIG_GLOBAL]);
     script.onerror = () => {};
@@ -83,7 +83,7 @@
 
     const script = document.createElement("script");
     script.src = BEACON_SRC;
-    script.defer = true;
+    script.type = "module";
     script.dataset.portfolioAnalytics = "cloudflare";
     script.setAttribute("data-cf-beacon", JSON.stringify({ token }));
     script.onload = () => {

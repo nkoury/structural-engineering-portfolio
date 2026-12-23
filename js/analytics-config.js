@@ -6,7 +6,7 @@
     // Cloudflare Dashboard -> Analytics & Logs -> Web Analytics -> your site.
     // This token is browser-visible by design. Do not replace it with a
     // Cloudflare account API key, global API key, or any other secret.
-    siteToken: "PASTE_TOKEN_HERE",
+    siteToken: "42fbeeaeeff741c49a9339a94a6e9c0f",
 
     // Analytics is intentionally limited to the production domains so local
     // development, GitHub preview URLs, and file:// testing do not pollute stats.
