@@ -221,6 +221,9 @@ function bind(doc,page) {
     const key=root+"modelOptions."+i;
     mark(button,()=>change("Model",[["Button label",key+".label"],["Description",key+".alt"]]));
   });
+  const notes = [["Question","question"],["Engineering explanation","answer"],["Model and photo guide","guide"]];
+  mark(doc.querySelector(".design-note h2"), () => change("Design Notes", notes.map(([label,key])=>[label,root+key])));
+  for (const [label,key] of notes) text(doc.querySelector('[data-note="'+key+'"]'),root+key,label);
   const items=read(draft,root+"photos.items");
   const indexes=items.map((p,i)=>p.image?i:-1).filter(i=>i>=0);
   doc.querySelectorAll(".photo-open").forEach((button,i)=>{

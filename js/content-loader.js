@@ -113,7 +113,7 @@
         "title",
         "type",
         "year",
-        "summary",
+        "summary", "question", "answer", "guide",
         "system",
         "scope",
         "projectTypeTitle",
@@ -130,6 +130,8 @@
         }
       });
 
+      project.model=editable.model;
+      project.photo=editable.photo;
       overlayArray(project.modelOptions, editable.modelOptions, ["label", "alt"]);
       overlayArray(project.galleryTiles, editable.galleryTiles, ["label", "alt"]);
       if (editable.photos && typeof editable.photos === "object") {

@@ -25,14 +25,14 @@ window.PORTFOLIO_CONTENT = {
       "metaTitle": "Highlighted Works | Noah Koury",
       "metaDescription": "Highlighted Structural Engineering works, shown through interactive 3D model views.",
       "title": "Highlighted Works",
-      "intro": "Interactive structural model views collected as a visual index. Each tab opens a project page for scope, design elements, and some project context."
+      "intro": "Explore the structures behind nine residential projects. Open a project to see the design problem, my role and the framing in 3D."
     },
     "about": {
       "metaTitle": "About Me | Noah Koury",
       "metaDescription": "About Noah Koury, Structural Engineer, including personal pursuits, professional background, photos, and LinkedIn.",
       "kicker": "About Me",
       "title": "Noah Koury",
-      "intro": "I am a structural Project Engineer with 4+ years of experience designing and supporting construction of complex high-end residential structures. I combine hands-on field experience with years of structural design experience to come up with efficient solutions achieving architectural intent, and a buildable product. Proficient in RAM, RISA-3D, EnerCalc/RetainPro, and Revit, with experience delivering projects from schematic design through construction administration. Strong focus on architectural coordination, constructible detailing, and responsive field issue resolution across wood, steel, concrete, and composite framing systems.",
+      "intro": "I’m Noah Koury, a structural project engineer with more than four years of experience in custom residential design. My field experience shapes the questions I ask at the drawing board. How will a crew assemble this connection? How much room does a sliding door need as the beam above it moves?",
       "linkedinLabel": "LinkedIn",
       "linkedinUrl": "https://www.linkedin.com/in/noah-koury",
       "photoLabels": {
@@ -50,19 +50,23 @@ window.PORTFOLIO_CONTENT = {
         "Outside of project work, I'm drawn to personal challenge, skill building, and engaging my creative side. I'm always adding new hobbies to my list, and finding new ways to engage with my community.",
         "I love exercising, cooking and travel. I occasionally hop on the bike, go for a swim, read a book, and watch whatever sports I can find on the TV. I'm a big fan of Formula 1, the Chicago Bears, and my alma mater- the CSU Rams."
       ],
-      "engineeringApproachTitle": "Engineering Approach",
+      "engineeringApproachTitle": "How I work",
       "engineeringApproachItems": [
         {
-          "label": "Process",
-          "text": "Start with constraints, then make the load path and assumptions visible."
+          "label": "Early design",
+          "text": "I work with architects to identify the openings, rooflines and site constraints that will drive the framing layout."
         },
         {
-          "label": "Communication",
-          "text": "Use clear drawings, model views, and selected calculations to show decisions."
+          "label": "Analysis",
+          "text": "I use RISA-3D, RAM, ENERCALC and RetainPro to study building behavior, individual members and retaining structures."
         },
         {
-          "label": "Judgment",
-          "text": "Balance efficient solutions, constructability, cost, and the architectural intent."
+          "label": "Drawings",
+          "text": "I use Revit to coordinate framing and develop details that show how steel, wood and concrete come together."
+        },
+        {
+          "label": "Construction",
+          "text": "I respond to field questions and work through installation constraints with the project team."
         }
       ]
     },
@@ -71,7 +75,7 @@ window.PORTFOLIO_CONTENT = {
       "metaDescription": "Contact Noah Koury for structural engineering portfolio inquiries and project conversations.",
       "kicker": "Contact",
       "title": "Connect",
-      "intro": "Feel free to reach me at my email, or send me a message on LinkedIn. I'm always looking to connect with other design professionals, industry leaders, and prospective clients. My resume is also available upon request. Let's build something great, together!",
+      "intro": "For a project conversation, send the location, design stage and the structural question you’re working through. For hiring inquiries, I’m happy to share my résumé or walk through a project and my role in it.",
       "emailLabel": "Email",
       "email": "noahkoury1@gmail.com",
       "linkedinLabel": "LinkedIn",
@@ -95,16 +99,16 @@ window.PORTFOLIO_CONTENT = {
   "projects": {
     "l-ranch": {
       "title": "L Ranch",
-      "type": "Trellis Moment Frame",
-      "summary": "One of my first projects carried from schematic design through construction administration- I learned a lot on this job. Designing the combined moment-frame steel trellis with a cable support system was a fun challenge, utilizing my RISA 3D FEA skills, combined with my detail drafting and construction communication.",
-      "system": "Wood framing with steel elements.",
-      "scope": "Primarily wood-framed structure with a complex moment-frame steel trellis supported by a turnbuckle and clevis cable system.",
+      "type": "Cable-supported trellis",
+      "summary": "A steel trellis extends from a wood-framed residence. Its exposed cables and connections are part of the architecture, so their appearance mattered alongside their structural performance.",
+      "system": "Wood framing and a steel moment frame with tension cables",
+      "scope": "I worked on L Ranch from schematic design through construction administration. I modeled the steel moment frame and cable system in RISA-3D, drafted the connection details and answered questions during construction.",
       "projectTypeTitle": "Project Overview",
       "roleLabel": "My Role",
       "role": "Project Engineer",
       "systemLabel": "System",
-      "primaryMediaLabel": "Primary Media",
-      "primaryMedia": "Interactive 3D model views and project scope.",
+      "primaryMediaLabel": "Tools",
+      "primaryMedia": "RISA-3D and connection detailing",
       "statusLabel": "Status",
       "status": "Construction complete.",
       "modelOptions": [
@@ -138,20 +142,25 @@ window.PORTFOLIO_CONTENT = {
             "alt": ""
           }
         ]
-      }
+      },
+      "question": "How does the trellis carry load?",
+      "answer": "The cables work in tension. A clevis connects the end of each cable to the steel, and a turnbuckle allows adjustment in the field. The connection drawings had to show how those parts fit together at the frame.",
+      "guide": "Follow a cable to its attachment in the isolated model, then compare the connection with the completed trellis.",
+      "model": 0,
+      "photo": 0
     },
     "hhr-ranch": {
       "title": "HHR Ranch",
-      "type": "Residential / Ranch",
-      "summary": "This job was the first high-level product that I was left to coordinate, design, and administer through construction on my own. Some advanced design and detailing of a wood truss and it's connections, as well as extensive code review by the building jurisdiction.",
-      "system": "Light-frame wood framing, steel infill, and custom truss roof system.",
-      "scope": "Mostly light-frame wood with some steel infill for individual elements such as a large 6-panel slider door and other components-and-cladding wind load deflection criteria.",
+      "type": "Custom timber truss",
+      "summary": "A custom wood truss and a six-panel sliding door called for different approaches to an open floor plan. The roof needed carefully detailed joints, while the door opening needed tight control of movement.",
+      "system": "Light wood framing, a custom roof truss and local steel framing",
+      "scope": "I coordinated the structural design, detailed the wood truss and its connections, and carried the project through construction administration and jurisdictional review.",
       "projectTypeTitle": "Project Overview",
       "roleLabel": "My Role",
       "role": "Project Engineer",
       "systemLabel": "System",
-      "primaryMediaLabel": "Primary Media",
-      "primaryMedia": "Interactive 3D model views and project scope.",
+      "primaryMediaLabel": "Design focus",
+      "primaryMedia": "Truss connections and wind deflection at the sliding door",
       "statusLabel": "Status",
       "status": "Construction complete.",
       "modelOptions": [
@@ -189,20 +198,25 @@ window.PORTFOLIO_CONTENT = {
             "alt": ""
           }
         ]
-      }
+      },
+      "question": "What makes a truss joint important?",
+      "answer": "Each joint has to transfer force between members that meet at different angles. The truss view shows the overall geometry. The construction detail shows the space available to make those connections in wood.",
+      "guide": "Compare the truss intersections in the model with the close-up from construction.",
+      "model": 2,
+      "photo": 1
     },
     "mountain-laurel": {
       "title": "Mountain Laurel",
-      "type": "Mountain Residence",
-      "summary": "Advanced soil retaining with concrete buttress wall, high-level steel coordination, multi-story lateral analysis.",
-      "system": "Steel and concrete framing with multi-level wood framing.",
-      "scope": "Steel post-and-beam with wood shear walls, soil buttress wall, with micropile retaining walls to create a high elevation driveway/entry.",
+      "type": "Hillside retaining walls",
+      "summary": "A driveway and entry high on the slope required retaining structures at several elevations. The house above combines a steel frame with wood shear walls.",
+      "system": "Steel post-and-beam framing, wood shear walls and concrete retaining walls",
+      "scope": "My work included coordinating the steel framing, analyzing how the building resists lateral loads across multiple stories, and working through the retaining wall design.",
       "projectTypeTitle": "Project Overview",
       "roleLabel": "My Role",
       "role": "Project Engineer",
       "systemLabel": "System",
-      "primaryMediaLabel": "Primary Media",
-      "primaryMedia": "Interactive 3D model views and project scope.",
+      "primaryMediaLabel": "Site strategy",
+      "primaryMedia": "Concrete buttresses and micropile-supported retaining walls",
       "statusLabel": "Status",
       "status": "Construction underway.",
       "modelOptions": [
@@ -236,20 +250,25 @@ window.PORTFOLIO_CONTENT = {
             "alt": ""
           }
         ]
-      }
+      },
+      "question": "How does the entry shape the structure?",
+      "answer": "The driveway elevation determines where the site needs to hold back soil. A concrete buttress stiffens a wall against that pressure. Micropiles support other retaining walls along the approach to the entry.",
+      "guide": "Compare the concrete levels in the structural model with the site photograph to see how the building meets the slope.",
+      "model": 0,
+      "photo": 0
     },
     "high-mountain": {
       "title": "High Mountain",
-      "type": "Steel Cantilevers",
-      "summary": "One of my first high-end jobs with a lot of broken-out FEA models for solving compounding deflections, wind girts supporting high deflection tolerance slider doors and high-end exterior finishes.",
-      "system": "Steel post-and-beam frame with wood infill framing",
-      "scope": "Advanced steel detailing with some broken out FEA models and high-level architectural elements and finishes",
+      "type": "Steel cantilevers",
+      "summary": "Large sliding doors sit below cantilevered steel framing. The design challenge was to keep movement at the openings within the tight tolerances of the doors and exterior finishes.",
+      "system": "Steel beams and columns with wood infill",
+      "scope": "I built separate finite element models to examine how the supporting steel and cantilevers moved together. I also detailed the steel framing and horizontal members that support the exterior wall under wind loads.",
       "projectTypeTitle": "Project Overview",
       "roleLabel": "My Role",
       "role": "Project Engineer",
       "systemLabel": "System",
-      "primaryMediaLabel": "Primary Media",
-      "primaryMedia": "Interactive 3D model views and project scope.",
+      "primaryMediaLabel": "Analysis",
+      "primaryMedia": "Finite element modeling and deflection checks",
       "statusLabel": "Status",
       "status": "Construction underway.",
       "modelOptions": [
@@ -318,20 +337,25 @@ window.PORTFOLIO_CONTENT = {
             "alt": "Sunlight falls across stacked lumber and lifting equipment beside the steel frame."
           }
         ]
-      }
+      },
+      "question": "Why check movement at the door itself?",
+      "answer": "A cantilever can move because it bends and because its support moves. Checking the cantilever alone can miss part of the movement that reaches the door head. I used the smaller models to study those effects together.",
+      "guide": "Follow the projecting steel past its nearest column. The construction photo shows how the frame takes shape before the exterior walls go in.",
+      "model": 0,
+      "photo": 4
     },
     "bismarck-bluffs": {
       "title": "Bismarck Bluffs",
-      "type": "Residential Structure",
-      "summary": "An un-assuming rancher with an advanced soil study and numerous proprietary roof and floor products requiring special detailing.",
-      "system": "Steel framing with proprietary glass greenhouse roofing.",
-      "scope": "Hand calculated multi-wall soil retainage with liquifiable soils to ensure the structure would be retained within the slope.",
+      "type": "Slope retention",
+      "summary": "A ranch house on a slope combines several retaining walls with proprietary roof and floor systems, including a glass greenhouse roof.",
+      "system": "Steel framing and a proprietary glass greenhouse roof",
+      "scope": "I calculated the retaining walls by hand using the soil study and developed details for the proprietary framing systems.",
       "projectTypeTitle": "Project Overview",
       "roleLabel": "My Role",
       "role": "Project Engineer",
       "systemLabel": "System",
-      "primaryMediaLabel": "Primary Media",
-      "primaryMedia": "Interactive 3D model views and project scope.",
+      "primaryMediaLabel": "Site condition",
+      "primaryMedia": "Sloping ground with potentially liquefiable soils",
       "statusLabel": "Status",
       "status": "Permit in progress.",
       "modelOptions": [
@@ -365,20 +389,24 @@ window.PORTFOLIO_CONTENT = {
             "alt": ""
           }
         ]
-      }
+      },
+      "question": "Why consider several walls together?",
+      "answer": "A single section through one wall leaves out the change in ground level across the rest of the house. For this project, the soil study and the relationship between the walls were central to evaluating how the site would retain the slope.",
+      "guide": "Look at the foundation elevations in the steel and concrete view, then switch to the title sheet for the roof geometry.",
+      "model": 0
     },
     "coach-rd": {
       "title": "Coach Rd",
-      "type": "Residential Structure",
-      "summary": "One of the largest structures I've worked on with a brace frame lateral system and underground square footage with composite roof and flooring.",
-      "system": "Steel post and beam with brace frames and composite assemblies.",
-      "scope": "Lots of FEA models, RAM composite analysis, and RAMFrame braced lateral system with advanced detailing.",
+      "type": "Braced steel frames",
+      "summary": "This residence extends below grade and uses composite floors and roof framing. Its size made the relationship between individual floor bays and the building’s bracing especially important.",
+      "system": "Steel beams and columns, braced frames and composite assemblies",
+      "scope": "I used RAM for composite framing analysis, RAM Frame for the braced lateral system and separate finite element models for local conditions.",
       "projectTypeTitle": "Project Overview",
       "roleLabel": "My Role",
       "role": "Project Engineer",
       "systemLabel": "System",
-      "primaryMediaLabel": "Primary Media",
-      "primaryMedia": "Interactive 3D model views and project scope.",
+      "primaryMediaLabel": "Tools",
+      "primaryMedia": "RAM Frame and finite element analysis",
       "statusLabel": "Status",
       "status": "Design phases underway.",
       "modelOptions": [
@@ -412,20 +440,24 @@ window.PORTFOLIO_CONTENT = {
             "alt": ""
           }
         ]
-      }
+      },
+      "question": "Why use more than one model?",
+      "answer": "The whole-building model shows how the braced frames work together. A separate model lets me study a particular framing condition in more detail without adding that complexity to every bay.",
+      "guide": "Locate the diagonal braces in the steel model and follow them down through the levels.",
+      "model": 0
     },
     "hastings-mesa": {
       "title": "Hastings Mesa",
-      "type": "Barn / Canopy Structure",
-      "summary": "My latest micropile foundation design with some new-to-me steel detailing both for the entry roof canopy and very large (40'+) openings with high deflection tolerance. This project's design phase was completed in less than a month with extensive coordination and rapid product delivery.",
-      "system": "Entry canopy, steel framing, deep micropile foundation.",
-      "scope": "New detailing, advanced deep foundation design, with high-quality architect coordination. Poor lot soil conditions.",
+      "type": "Long spans and micropiles",
+      "summary": "Openings over 40 feet wide, an entry canopy and difficult soil conditions shaped this project. The design phase took less than a month.",
+      "system": "Steel framing and deep micropile foundations",
+      "scope": "I designed the micropile foundation and developed steel details for the canopy and long openings in close coordination with the architect.",
       "projectTypeTitle": "Project Overview",
       "roleLabel": "My Role",
       "role": "Project Engineer",
       "systemLabel": "System",
-      "primaryMediaLabel": "Primary Media",
-      "primaryMedia": "Interactive 3D model views and project scope.",
+      "primaryMediaLabel": "Design schedule",
+      "primaryMedia": "Under one month for the design phase",
       "statusLabel": "Status",
       "status": "Permit process underway.",
       "modelOptions": [
@@ -463,20 +495,24 @@ window.PORTFOLIO_CONTENT = {
             "alt": ""
           }
         ]
-      }
+      },
+      "question": "What had to be coordinated early?",
+      "answer": "The wide openings limited where supports could go. The steel had to fit the architectural profile while meeting movement limits, so the available framing depth was an early coordination issue.",
+      "guide": "Start with the isolated entry canopy, then switch to the steel and concrete view for the rest of the structure.",
+      "model": 0
     },
     "waters": {
       "title": "Waters",
-      "type": "Residential Structure",
-      "summary": "Adverse lot soil conditions, high-end finishes, steel frame.",
-      "system": "Steel and wood framing with inset foundation to address deep soil cut.",
-      "scope": "Adverse lot soil conditions, advanced detailing, and high-end finishes",
+      "type": "Inset foundation",
+      "summary": "A deep excavation and difficult soil conditions shaped the foundation layout for this steel and wood residence.",
+      "system": "Steel and wood framing on an inset foundation",
+      "scope": "The project combines an inset foundation with steel and wood framing. At the transition, the structural details have to accommodate the architectural finishes.",
       "projectTypeTitle": "Project Overview",
       "roleLabel": "My Role",
       "role": "Project Engineer",
       "systemLabel": "System",
-      "primaryMediaLabel": "Primary Media",
-      "primaryMedia": "Interactive 3D model views and project scope.",
+      "primaryMediaLabel": "Site condition",
+      "primaryMedia": "Deep cut into the site",
       "statusLabel": "Status",
       "status": "Construction underway.",
       "modelOptions": [
@@ -510,20 +546,24 @@ window.PORTFOLIO_CONTENT = {
             "alt": ""
           }
         ]
-      }
+      },
+      "question": "Why does the foundation step inward?",
+      "answer": "The inset responds to the depth of the soil cut. It also changes where the framing above meets its supports, making the transition between the frame and foundation a key part of the detailing.",
+      "guide": "Compare the edge of the concrete with the framing above to locate the inset.",
+      "model": 0
     },
     "midland-residence": {
       "title": "Midland Residence",
-      "type": "Residential / Steel + Concrete",
-      "summary": "Steel beams and columns step across three levels above a concrete base. Diagonal braces cut across the open bays, and the roof framing changes elevation as it crosses the house.",
-      "system": "Structural steel framing with diagonal bracing and concrete foundations.",
-      "scope": "The steel and concrete view isolates the frame so you can follow the columns from the roof down to the foundation. Switch to the title sheet view to see the framing in the context of the full structure.",
-      "projectTypeTitle": "Structural Framing",
+      "type": "Multi-level steel framing",
+      "summary": "Three levels of steel framing rise from a stepped concrete base. Diagonal braces cross open bays, and the roof changes elevation across the house.",
+      "system": "Structural steel, diagonal bracing and concrete foundations",
+      "scope": "The two structural views show how the steel frame fits within the floor and roof assemblies. The first isolates the columns, beams and concrete. The second adds the surrounding construction.",
+      "projectTypeTitle": "Project Overview",
       "roleLabel": "My Role",
       "role": "Project Engineer",
       "systemLabel": "System",
-      "primaryMediaLabel": "Model Views",
-      "primaryMedia": "Steel + Concrete and Title Sheet View",
+      "primaryMediaLabel": "Drawing set",
+      "primaryMedia": "Construction documents",
       "statusLabel": "Design Stage",
       "status": "Construction documents",
       "modelOptions": [
@@ -557,7 +597,11 @@ window.PORTFOLIO_CONTENT = {
             "alt": ""
           }
         ]
-      }
+      },
+      "question": "Where do the braces meet the frame?",
+      "answer": "Look for the bays where diagonal members meet a beam and column. Those connections show where the bracing transfers lateral forces into the rest of the structure. The floor and roof edges are easier to read in the second view.",
+      "guide": "Rotate the steel model to find a braced bay, then switch to the title sheet to see its position in the house.",
+      "model": 0
     }
   }
 };

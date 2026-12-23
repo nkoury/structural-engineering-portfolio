@@ -1960,3 +1960,32 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
     grid-column: 1 / -1;
   }
 }
+
+.design-note h3 {
+  font: 600 clamp(1.3rem,2.2vw,1.75rem)/1.2 var(--font-display);
+  letter-spacing: -.025em;
+  margin: 0 0 16px;
+}
+.design-note [data-note="guide"] {
+  border-left: 2px solid var(--orange);
+  padding-left: 16px;
+  color: var(--ink);
+}
+.study-links {
+  display: flex;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+}
+.study-links a, .study-links button {
+  color: var(--orange-deep);
+  font: 700 .83rem/1.4 var(--font-body);
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 10px 0 6px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--orange);
+  cursor: pointer;
+}
+.study-links :is(a,button):hover { color:var(--ink); border-color:currentColor }
+.works-intro .study-links { margin-top:14px }

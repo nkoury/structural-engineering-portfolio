@@ -132,7 +132,7 @@
 
     return `
       <section class="project-section project-photos-section">
-        <h2><span class="section-index">02</span>${escapeHtml(title)}</h2>
+        <h2><span class="section-index">${project.question && project.answer ? "03" : "02"}</span>${escapeHtml(title)}</h2>
         <div class="project-photo-grid">
           ${visibleItems
             .map(
@@ -223,6 +223,40 @@
     });
   }
 
+  function designNote(project) {
+    if (!project.question || !project.answer) return "";
+    const model=project.modelOptions?.[project.model];
+    const image=project.photos?.items?.[project.photo];
+    return `<section class="project-section design-note">
+      <h2><span class="section-index">02</span>Design Notes</h2>
+      <div>
+        <h3 data-note="question">${escapeHtml(project.question)}</h3>
+        <p data-note="answer">${escapeHtml(project.answer)}</p>
+        <p data-note="guide">${escapeHtml(project.guide)}</p>
+        <div class="study-links">
+          ${model ? `<button type="button" data-view="${project.model}">View ${escapeHtml(model.label)} ↗</button>` : ""}
+          ${image?.image && project.photos.mode==="photos" ? `<button type="button" data-shot="${project.photos.items.slice(0,project.photo).filter(x=>x.image).length}">Open site photo ↗</button>` : ""}
+        </div>
+      </div>
+    </section>`;
+  }
+
+  function bindNotes() {
+    if(!pageRoot)return;
+    const view=pageRoot.querySelector("[data-view]");
+    const shot=pageRoot.querySelector("[data-shot]");
+    view?.addEventListener("click",()=>{
+      const button=pageRoot.querySelectorAll("[data-model-src]")[Number(view.dataset.view)];
+      if(button){
+
+        button.parentElement.dispatchEvent(new CustomEvent("study-select",{detail:button}));
+        button.focus({preventScroll:true});
+        button.closest(".model-stage").scrollIntoView({block:"center"});
+      }
+    });
+    shot?.addEventListener("click",()=>pageRoot.querySelectorAll(".photo-open")[Number(shot.dataset.shot)]?.click());
+  }
+
   function renderProjectPage() {
     if (!pageRoot) {
       return;
@@ -273,6 +307,7 @@
           </div>
         </section>
 
+        ${designNote(project)}
         ${renderSwiftXR(project)}
         ${renderProjectPhotos(project)}
         ${renderNavigation(project)}
@@ -285,8 +320,9 @@
       const modelViewer = switcher.closest(".model-stage")?.querySelector(".project-model");
       const download = switcher.closest(".model-stage")?.querySelector(".model-download");
 
-      switcher.addEventListener("click", (event) => {
-        const button = event.target.closest("button");
+      switcher.addEventListener("click", event => select(event.target.closest("button")));
+      switcher.addEventListener("study-select", event => select(event.detail));
+      function select(button) {
         if (!button || !modelViewer) return;
 
         switcher.querySelectorAll("button").forEach((item) => item.setAttribute("aria-pressed", "false"));
@@ -294,7 +330,7 @@
         modelViewer.setAttribute("src", button.dataset.modelSrc);
         modelViewer.setAttribute("alt", button.dataset.modelAlt || "");
         if (download) download.setAttribute("href", button.dataset.modelSrc);
-      });
+      }
     });
   }
 
@@ -302,4 +338,5 @@
   renderProjectPage();
   bindModelSwitcher();
   bindGallery();
+  bindNotes();
 })();
