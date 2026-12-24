@@ -12,13 +12,18 @@ window.PORTFOLIO_CONTENT = {
   "pages": {
     "home": {
       "metaTitle": "Noah Koury | Structural Engineering Portfolio",
-      "metaDescription": "This is my personal Structural Engineering portfolio, featuring some of my favorite projects, their individual 3D models, and some key design elements that helped to advance my ability.",
+      "metaDescription": "Explore Noah Koury’s structural engineering work in custom residential design through interactive models, connection drawings and field photography.",
       "eyebrow": "Structural Engineering Portfolio",
       "title": "Noah Koury",
       "tabs": {
-        "works": "Highlighted Works",
-        "about": "About Me",
+        "works": "Selected work",
+        "about": "Profile",
         "contact": "Contact"
+      },
+      "descriptions": {
+        "works": "Explore example projects through 3D Models, drawings, and site photos.",
+        "about": "My background and approach to structural design.",
+        "contact": "Get in touch about a project or an opportunity."
       }
     },
     "works": {
@@ -346,8 +351,8 @@ window.PORTFOLIO_CONTENT = {
     },
     "bismarck-bluffs": {
       "title": "Bismarck Bluffs",
-      "type": "Slope retention",
-      "summary": "A ranch house on a slope combines several retaining walls with proprietary roof and floor systems, including a glass greenhouse roof.",
+      "type": "Steel roof bents",
+      "summary": "A series of steel frames traces the pitched roof of this hillside ranch house. The framing combines wide-flange steel with a proprietary glass greenhouse roof system.",
       "system": "Steel framing and a proprietary glass greenhouse roof",
       "scope": "I calculated the retaining walls by hand using the soil study and developed details for the proprietary framing systems.",
       "projectTypeTitle": "Project Overview",
@@ -390,9 +395,9 @@ window.PORTFOLIO_CONTENT = {
           }
         ]
       },
-      "question": "Why consider several walls together?",
-      "answer": "A single section through one wall leaves out the change in ground level across the rest of the house. For this project, the soil study and the relationship between the walls were central to evaluating how the site would retain the slope.",
-      "guide": "Look at the foundation elevations in the steel and concrete view, then switch to the title sheet for the roof geometry.",
+      "question": "How do the steel bents line up at the ridge?",
+      "answer": "The roof profile repeats, but the spacing and steel sizes change. A small discrepancy in a column height or a beam cut can move the ridge connection out of line. Checking the shop drawings against a common grid and ridge elevation gives the fabricator a consistent reference for each frame.",
+      "guide": "Follow the ridge from the three W10×45 bents toward the two W10×68 bents. Matching the fabricated piece marks to the erection plan helps the crew identify which members belong at each grid line before a lift.",
       "model": 0
     },
     "coach-rd": {
@@ -441,9 +446,9 @@ window.PORTFOLIO_CONTENT = {
           }
         ]
       },
-      "question": "Why use more than one model?",
-      "answer": "The whole-building model shows how the braced frames work together. A separate model lets me study a particular framing condition in more detail without adding that complexity to every bay.",
-      "guide": "Locate the diagonal braces in the steel model and follow them down through the levels.",
+      "question": "How do the slanted columns meet the entry beams?",
+      "answer": "Two steel columns lean across the entry. Each end is cut to meet a horizontal plate. The plate is welded to the column and bolted to the beam, so the crew can make the field connection at the beam flange.",
+      "guide": "Follow one column from the lower beam to the upper beam. The two details below show how the plate changes at each end.",
       "model": 0
     },
     "hastings-mesa": {
@@ -504,15 +509,15 @@ window.PORTFOLIO_CONTENT = {
     "waters": {
       "title": "Waters",
       "type": "Inset foundation",
-      "summary": "A deep excavation and difficult soil conditions shaped the foundation layout for this steel and wood residence.",
+      "summary": "An active water easement runs beside the deep excavation at Waters. The foundation layout had to account for groundwater, limited working space and the cost of keeping the excavation dry.",
       "system": "Steel and wood framing on an inset foundation",
-      "scope": "The project combines an inset foundation with steel and wood framing. At the transition, the structural details have to accommodate the architectural finishes.",
+      "scope": "The design steps the lower foundation wall inward from the perimeter. That offset made the relationship between the shoring, the two footing elevations and the space needed for construction a central design consideration.",
       "projectTypeTitle": "Project Overview",
       "roleLabel": "My Role",
       "role": "Project Engineer",
       "systemLabel": "System",
       "primaryMediaLabel": "Site condition",
-      "primaryMedia": "Deep cut into the site",
+      "primaryMedia": "Deep excavation beside an active water easement",
       "statusLabel": "Status",
       "status": "Construction underway.",
       "modelOptions": [
@@ -547,9 +552,9 @@ window.PORTFOLIO_CONTENT = {
           }
         ]
       },
-      "question": "Why does the foundation step inward?",
-      "answer": "The inset responds to the depth of the soil cut. It also changes where the framing above meets its supports, making the transition between the frame and foundation a key part of the detailing.",
-      "guide": "Compare the edge of the concrete with the framing above to locate the inset.",
+      "question": "How did groundwater shape the foundation layout?",
+      "answer": "The deeper the cut, the more difficult it was to keep the footing excavations dry beside the active water easement. Dewatering was critical to preserving the bearing surface during construction. The challenge was to provide reliable support for the house while limiting how much of the site had to be excavated, shored and kept dry at the lowest level.",
+      "guide": "In the section below, follow the two footings from left to right. The perimeter footing sits higher, while the lower wall steps inward. That arrangement concentrates the deep excavation where the building needs it.",
       "model": 0
     },
     "midland-residence": {

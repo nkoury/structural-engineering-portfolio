@@ -31,6 +31,7 @@ const message=text=>{ $("status").textContent=text; };
 const style=document.createElement("link");
 style.rel="stylesheet"; style.href="css/owner.css?v=1"; document.head.append(style);
 try { sessionStorage.removeItem("portfolio-content-editor-github-token"); } catch {}
+document.querySelector('link[href="css/entry.css"]')?.remove();
 document.body.className="owner";
 document.body.innerHTML=`
   <form id="signin">
@@ -71,7 +72,7 @@ function start() {
     <p id="feedback" role="alert"></p><button class="primary" id="apply">Apply</button>
     <button type="button" id="cancel">Cancel</button></form></dialog>`;
   const frame=$("canvas");
-  paths.forEach((p,i)=>$("page").add(new Option(["Home","Highlighted Works","About Me","Contact"][i]||draft.projects[catalog[i-4].id].title,p)));
+  paths.filter(p=>p!=="works.html").forEach((p,i)=>$("page").add(new Option(["Home","Profile","Contact"][i]||draft.projects[catalog[i-3].id].title,p)));
   $("page").onchange=()=>{frame.src=$("page").value};
   frame.onload=()=>{
     const path=frame.contentWindow.location.pathname.slice(1)||"index.html";
@@ -96,7 +97,7 @@ function start() {
 }
 function refresh(first=false) {
   window.portfolioDraft=clone(draft);
-  catalog.forEach((project,i)=>{$("page").options[i+4].textContent=draft.projects[project.id].title});
+  catalog.forEach((project,i)=>{$("page").options[i+3].textContent=draft.projects[project.id].title});
   const frame=$("canvas");
   $("preview").textContent=editing?"Preview":"Resume editing";
   $("undo").disabled=$("publish").disabled=!historyStack.length;
@@ -210,7 +211,7 @@ function bind(doc,page) {
   if(!project)return;
   const root="projects."+project.id+".";
   for(const [sel,key] of Object.entries({
-    ".project-title h1":"title",".project-title .project-kicker":"type",".project-title p:last-child":"summary",
+    ".project-title h1":"title",".project-hero > .project-kicker":"type",".project-title p:last-child":"summary",
     ".project-section h2":"projectTypeTitle",".project-section > div > p":"scope",".project-photos-section h2":"photos.title"
   }))text(doc.querySelector(sel),root+key,key.replace(/([A-Z])/g," $1").replace("photos.","Photo "));
   doc.querySelectorAll(".detail-list li").forEach((li,i)=>{

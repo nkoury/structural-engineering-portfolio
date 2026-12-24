@@ -89,7 +89,7 @@
           alt="${escapeAttribute(primary.alt || `${project.title} 3D model`)}"
           camera-controls
           touch-action="pan-y"
-          shadow-intensity="0.25"
+          shadow-intensity="0" camera-orbit="35deg 64deg 134%" max-camera-orbit="auto auto 160%"
           exposure="0.95"
           environment-image="neutral"
         ></model-viewer>
@@ -158,7 +158,7 @@
     };
     return `<nav class="project-pager" aria-label="Project navigation">
       ${link(-1, "← Previous project")}
-      <a href="../works.html" class="project-index"><span>Highlighted Works</span>${String(index + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}</a>
+      <a href="#${project.id}" class="project-index"><span>Back to top ↑</span>${String(index + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}</a>
       ${link(1, "Next project →")}
     </nav>`;
   }
@@ -224,22 +224,30 @@
   }
 
   // Coordinates in the fixed 450 x 337.5 isometric image, independent of the interactive viewer.
+  const closeups = {
+    "waters": {label:"Zoom to inset foundation",target:"-14m -8m 15m",orbit:"-38deg 68deg 110%",fov:"10deg"},
+    "coach-rd": {label:"Zoom to entry columns",target:"66.5m -93.5m 26m",orbit:"48deg 68deg 110%",fov:"4deg"},
+    "bismarck-bluffs": {label:"Zoom to steel bents",target:"-2m 10m -625m",orbit:"30deg 68deg 110%",fov:"5deg"}
+  };
   const details = {
-    "l-ranch": [151,82,"10 / S-400","Trellis tie rod","The clevis pins the rod to the gusset plate. The turnbuckle sits between the two end fittings."],
-    "hhr-ranch": [151,118,"2 / S3.01","Timber truss joint","A steel knife plate fits inside the timber. The bolts sit in recesses that are plugged after assembly."],
-    "hastings-mesa": [226,161,"3 / S1.13","Canopy roof edge","The steel roof plate meets the supporting tee. The gap beside the plate lets water drain.","Barn door framing at the picker connection"],
-    "midland-residence": [142,100,"5 / S300","Upper brace connection","A slot in the end of the diagonal steel tube lets it fit over the gusset plate at the beam and column."],
-    "coach-rd": [225,132,"7 / S-4.1","Composite floor framing","The section cuts through a pair of steel beams beneath the metal deck. The shear tabs sit on the outer faces of the webs."],
-    "mountain-laurel": [194,205,"2 / S-403","Buttress at the mat slab","The vertical bars turn into the slab at the foot of the buttress. The drawing shows how the two layers of reinforcement fit together."],
-    "bismarck-bluffs": [247,176,"3 / S4.0","Foundation wall at a doorway","The wall carries the threshold down to a strip footing. The section shows the change in slab construction across the opening."],
-    "waters": [138,205,"6 / S-400","Slab beyond the foundation","The slab continues past the concrete wall. The section shows the temporary shoring below the projection and the steel angle at the wall.","Steel framing at the front door"],
-    "high-mountain": [309,222,"6 / S4.1","Steel at the garage opening","The garage door, stone support and projecting steel canopy all meet at the head of the opening."]
+    "l-ranch": [159,91,"10 / S-400","Trellis tie rod","The clevis pins the rod to the gusset plate. The turnbuckle sits between the two end fittings."],
+    "hhr-ranch": [159,123,"2 / S3.01","Timber truss joint","A steel knife plate fits inside the timber. The bolts sit in recesses that are plugged after assembly."],
+    "hastings-mesa": [226,162,"3 / S1.13","Canopy roof edge","The steel roof plate meets the supporting tee. The gap beside the plate lets water drain.","Barn door framing at the picker connection"],
+    "midland-residence": [151,107,"5 / S300","Upper brace connection","A slot in the end of the diagonal steel tube lets it fit over the gusset plate at the beam and column."],
+    "coach-rd": [223,154,"2 & 3 / S-4.1","Slanted entry columns","Each W8×24 column has a narrower plate at the top and a wider plate at the bottom. Both plates use four bolts, with the bolt rows spaced farther apart at the lower connection."],
+    "mountain-laurel": [197,201,"2 / S-403","Buttress at the mat slab","The vertical bars turn into the slab at the foot of the buttress. The drawing shows how the two layers of reinforcement fit together."],
+    "bismarck-bluffs": [158,133,"S2.8","Steel bents in plan","Each line labeled BENT represents a frame seen from above. Before fabrication, the shop and erection teams need to agree on which connections arrive assembled and which are made in the field. That decision affects the size of each lift and the space crews need to complete the ridge connections."],
+    "waters": [261,190,"1 / S-402","Inset foundation at grid 1","Permanent shoring marks the outside of the excavation on the left. Structural fill supports the upper footing beside the deeper wall. The cost tradeoff is between placing and compacting that fill and extending the deeper excavation, shoring and dewatering to the perimeter.","Steel framing at the front door"],
+    "high-mountain": [300,217,"6 / S4.1","Steel at the garage opening","The garage door, stone support and projecting steel canopy all meet at the head of the opening."]
   };
 
   function detailFigure(id) {
     if (!details[id]) return "";
     const [x,y,ref,title,caption,sketch] = details[id];
     const path = "../assets/details/" + id;
+    const paired = {
+      "coach-rd": [["03 · Upper connection","Slanted column welded to a plate bolted below the upper beam"],["02 · Lower connection","Slanted column seated on a plate bolted above the lower beam"]],
+    }[id];
     return `<figure id="detail" class="drawing">
       <figcaption><strong>${title}</strong><span>${ref}</span></figcaption>
       <div class="drawing-pair">
@@ -251,10 +259,12 @@
             <path class="down" d="M${x} ${y+28} v20 L225 312 V337.5"/>
           </svg>
         </div>
-        <a href="${path}.webp" target="_blank" rel="noopener" aria-label="Enlarge ${title} in a new tab">
+        ${paired ? `<div class="entry-ends">
+          ${paired.map(([label,alt],index)=>`<a href="${path}${index?"-base":""}.webp" target="_blank" rel="noopener"><span>${label} ↗</span><img loading="lazy" src="${path}${index?"-base":""}.webp" alt="${alt}"></a>`).join("")}
+        </div>` : `<a href="${path}.webp" target="_blank" rel="noopener" aria-label="Enlarge ${title} in a new tab">
           <img loading="lazy" src="${path}.webp" alt="${title}, detail ${ref}">
           <span>Enlarge drawing ↗</span>
-        </a>
+        </a>`}
       </div>
       <div class="drawing-caption">${caption}</div>
       <small>Approximate model location · Drawing excerpt for illustration only</small>
@@ -273,7 +283,7 @@
         <p data-note="answer">${escapeHtml(project.answer)}</p>
         <p data-note="guide">${escapeHtml(project.guide)}</p>
         <div class="study-links">
-          ${model ? `<button type="button" data-view="${project.model}">View ${escapeHtml(model.label)} ↗</button>` : ""}
+          ${model ? `<button type="button" data-view="${project.model}">${closeups[project.id]?.label || "View "+escapeHtml(model.label)} ↗</button>` : ""}
           ${image?.image && project.photos.mode==="photos" ? `<button type="button" data-shot="${project.photos.items.slice(0,project.photo).filter(x=>x.image).length}">Open site photo ↗</button>` : ""}
         </div>
       </div>
@@ -290,6 +300,15 @@
       if(button){
 
         button.parentElement.dispatchEvent(new CustomEvent("study-select",{detail:button}));
+        if(closeups[pageRoot.dataset.projectPage]){
+          const m=pageRoot.querySelector("model-viewer");
+          const {target,orbit,fov}=closeups[pageRoot.dataset.projectPage];
+          m.setAttribute("camera-target",target);
+          m.setAttribute("camera-orbit",orbit);
+          m.setAttribute("min-field-of-view","3deg");
+          m.setAttribute("field-of-view",fov);
+          pageRoot.querySelector("[data-reset]").hidden=false;
+        }
         button.focus({preventScroll:true});
         button.closest(".model-stage").scrollIntoView({block:"center"});
       }
@@ -362,7 +381,23 @@
 
       switcher.addEventListener("click", event => select(event.target.closest("button")));
       switcher.addEventListener("study-select", event => select(event.detail));
+      let reset;
+      if(closeups[pageRoot.dataset.projectPage]){
+        reset=document.createElement("button");
+        reset.dataset.reset="";
+        reset.hidden=true;
+        reset.textContent="Full model";
+        reset.onclick=()=>{
+          modelViewer.removeAttribute("camera-target");
+          modelViewer.removeAttribute("field-of-view");
+          modelViewer.removeAttribute("min-field-of-view");
+          modelViewer.setAttribute("camera-orbit","35deg 64deg 134%");
+          reset.hidden=true;
+        };
+        switcher.after(reset);
+      }
       function select(button) {
+        if(reset && !reset.hidden)reset.click();
         if (!button || !modelViewer) return;
 
         switcher.querySelectorAll("button").forEach((item) => item.setAttribute("aria-pressed", "false"));
@@ -380,3 +415,12 @@
   bindGallery();
   bindNotes();
 })();
+
+
+
+
+
+
+
+
+
